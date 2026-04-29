@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<!-- saved from url=(0073)file:///Users/platonfedotov/Downloads/Penetron_SK_Roadmap_Proposal_1.html -->
+<html lang="ru"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Penetron Slovakia — Маркетинговая стратегия 2026</title>
+<link href="./Penetron Slovakia — Маркетинговая стратегия 2026_files/css2" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C97A;
+  --gold-dim: rgba(201,168,76,0.15);
+  --dark: #0A0C10;
+  --dark2: #10141C;
+  --dark3: #161C28;
+  --dark4: #1E2535;
+  --text: #EAE8E2;
+  --text-muted: #8A8A8A;
+  --text-dim: #555;
+  --accent: #4A7DBC;
+  --accent2: #2DD4BF;
+  --border: rgba(201,168,76,0.2);
+  --slide-w: 100vw;
+  --slide-h: 100vh;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Manrope', sans-serif;
+  background: var(--dark);
+  color: var(--text);
+  overflow: hidden;
+  height: 100vh;
+  cursor: default;
+}
+
+/* ── SLIDE ENGINE ── */
+.deck { width: 100vw; height: 100vh; position: relative; }
+
+.slide {
+  position: absolute;
+  inset: 0;
+  width: 100vw; height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 80px;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity .65s cubic-bezier(.4,0,.2,1), transform .65s cubic-bezier(.4,0,.2,1);
+  pointer-events: none;
+  overflow: hidden;
+}
+.slide.active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: all;
+  z-index: 10;
+}
+.slide.prev {
+  opacity: 0;
+  transform: translateY(-40px);
+  transition: opacity .4s ease, transform .4s ease;
+}
+
+/* ── NOISE TEXTURE ── */
+.slide::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: .6;
+}
+
+/* ── NAV ── */
+#nav {
+  position: fixed;
+  right: 32px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--text-dim);
+  cursor: pointer;
+  transition: all .3s;
+}
+.dot.on {
+  background: var(--gold);
+  box-shadow: 0 0 8px var(--gold);
+  transform: scale(1.4);
+}
+
+/* ── ARROWS ── */
+#arrows {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.arr-btn {
+  width: 40px; height: 40px;
+  border: 1px solid var(--border);
+  background: rgba(10,12,16,.7);
+  backdrop-filter: blur(8px);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold);
+  font-size: 16px;
+  transition: all .25s;
+}
+.arr-btn:hover { background: var(--gold-dim); border-color: var(--gold); }
+#slide-counter {
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: .12em;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 300;
+  min-width: 48px;
+  text-align: center;
+}
+
+/* ── LOGO BAR ── */
+.logo-bar {
+  position: fixed;
+  top: 28px; left: 48px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.logo-mark {
+  width: 32px; height: 32px;
+  border: 1.5px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px;
+  color: var(--gold);
+  letter-spacing: .05em;
+}
+.logo-text {
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+/* ── TYPOGRAPHY ── */
+.label {
+  font-size: 10px;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(48px, 7vw, 88px);
+  font-weight: 300;
+  line-height: 1.05;
+  color: var(--text);
+  letter-spacing: -.01em;
+}
+h1 em { font-style: italic; color: var(--gold); }
+h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 4.5vw, 56px);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--text);
+}
+h2 em { font-style: italic; color: var(--gold); }
+h3 {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+p {
+  font-size: 15px;
+  line-height: 1.75;
+  color: #9A9A9A;
+  font-weight: 300;
+  max-width: 560px;
+}
+.big-p {
+  font-size: clamp(17px, 2vw, 22px);
+  line-height: 1.65;
+  color: #B0AEAA;
+  font-weight: 300;
+  max-width: 700px;
+}
+
+/* ── DECORATIVE LINE ── */
+.gold-line {
+  width: 48px; height: 1.5px;
+  background: var(--gold);
+  margin: 24px 0;
+}
+.gold-line.center { margin: 24px auto; }
+
+/* ── SLIDE 1: COVER ── */
+#s1 { background: var(--dark); align-items: flex-start; }
+.cover-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(201,168,76,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+.cover-glow {
+  position: absolute;
+  right: -100px; top: 50%;
+  transform: translateY(-50%);
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(201,168,76,.08) 0%, transparent 65%);
+  pointer-events: none;
+}
+.cover-content { position: relative; z-index: 2; }
+.cover-year {
+  font-size: 11px;
+  letter-spacing: .3em;
+  color: var(--text-dim);
+  margin-bottom: 48px;
+  text-transform: uppercase;
+}
+.cover-tag {
+  display: inline-block;
+  border: 1px solid var(--border);
+  padding: 6px 16px;
+  font-size: 10px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 32px;
+}
+.cover-sub {
+  font-size: 16px;
+  color: var(--text-muted);
+  font-weight: 300;
+  margin-top: 32px;
+  letter-spacing: .04em;
+}
+.cover-right {
+  position: absolute;
+  right: 80px; top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  z-index: 2;
+}
+.cover-stat {
+  text-align: right;
+  padding: 20px 24px;
+  border-right: 2px solid var(--gold);
+  background: rgba(201,168,76,.04);
+}
+.cover-stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 300;
+  color: var(--gold-light);
+  line-height: 1;
+}
+.cover-stat-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: .1em;
+  margin-top: 4px;
+}
+
+/* ── CARDS ── */
+.cards {
+  display: grid;
+  gap: 20px;
+  width: 100%;
+  max-width: 1100px;
+}
+.cards-3 { grid-template-columns: repeat(3, 1fr); }
+.cards-2 { grid-template-columns: repeat(2, 1fr); }
+
+.card {
+  background: var(--dark3);
+  border: 1px solid rgba(255,255,255,.06);
+  padding: 32px 28px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color .3s, transform .3s;
+}
+.card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .4s;
+}
+.card:hover { border-color: var(--border); transform: translateY(-2px); }
+.card:hover::after { transform: scaleX(1); }
+.card-icon {
+  font-size: 28px;
+  margin-bottom: 16px;
+  line-height: 1;
+}
+.card-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8px;
+  letter-spacing: .03em;
+}
+.card-body {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.65;
+  font-weight: 300;
+}
+.card-num {
+  position: absolute;
+  bottom: 16px; right: 20px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 52px;
+  font-weight: 300;
+  color: rgba(201,168,76,.08);
+  line-height: 1;
+}
+
+/* ── PHASE BLOCKS ── */
+.phase-wrap {
+  width: 100%;
+  max-width: 1100px;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+.phase-left { padding-top: 8px; }
+.phase-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 96px;
+  font-weight: 300;
+  color: rgba(201,168,76,.12);
+  line-height: .9;
+  margin-bottom: 16px;
+}
+.phase-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--text);
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+.phase-sub {
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+.phase-items {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.phase-item {
+  display: flex;
+  gap: 16px;
+  padding: 20px 24px;
+  background: var(--dark3);
+  border-left: 2px solid var(--border);
+  align-items: flex-start;
+  transition: border-color .3s;
+}
+.phase-item:hover { border-left-color: var(--gold); }
+.phase-item-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.phase-item-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.phase-item-body { font-size: 13px; color: var(--text-muted); line-height: 1.55; font-weight: 300; }
+.phase-milestone {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  font-size: 10px;
+  letter-spacing: .12em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-top: 12px;
+}
+
+/* ── BUDGET SLIDE ── */
+.budget-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  width: 100%;
+  max-width: 1100px;
+  align-items: start;
+}
+.budget-table { width: 100%; }
+.budget-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255,255,255,.05);
+}
+.budget-row:last-child { border-bottom: none; }
+.budget-name { font-size: 13px; color: var(--text-muted); font-weight: 300; }
+.budget-val { font-size: 14px; color: var(--text); font-weight: 500; }
+.budget-total {
+  padding: 18px 20px;
+  background: var(--gold-dim);
+  border: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+}
+.budget-total-label { font-size: 13px; color: var(--gold); letter-spacing: .08em; text-transform: uppercase; }
+.budget-total-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  color: var(--gold-light);
+  font-weight: 300;
+}
+.roi-cards { display: flex; flex-direction: column; gap: 16px; }
+.roi-card {
+  padding: 20px 22px;
+  background: var(--dark3);
+  border: 1px solid rgba(255,255,255,.06);
+  position: relative;
+}
+.roi-card-label { font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 8px; }
+.roi-card-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 34px;
+  font-weight: 300;
+  color: var(--gold-light);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.roi-card-sub { font-size: 12px; color: var(--text-muted); font-weight: 300; }
+
+/* ── TIMELINE ── */
+.timeline {
+  width: 100%;
+  max-width: 1100px;
+  position: relative;
+}
+.tl-track {
+  position: absolute;
+  top: 24px; left: 0; right: 0;
+  height: 1px;
+  background: var(--border);
+}
+.tl-phases {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  position: relative;
+}
+.tl-phase {
+  padding: 56px 20px 24px;
+  position: relative;
+}
+.tl-dot {
+  position: absolute;
+  top: 16px; left: 24px;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background: var(--dark);
+}
+.tl-dot.filled { background: var(--gold); }
+.tl-period {
+  font-size: 10px;
+  letter-spacing: .18em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.tl-phase-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+.tl-items { display: flex; flex-direction: column; gap: 8px; }
+.tl-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 12px; color: var(--text-muted); font-weight: 300; line-height: 1.5;
+}
+.tl-item::before {
+  content: '—';
+  color: var(--gold);
+  flex-shrink: 0;
+  opacity: .6;
+}
+.tl-milestone-bar {
+  margin-top: 16px;
+  padding: 8px 12px;
+  background: var(--gold-dim);
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: .08em;
+}
+
+/* ── CTA SLIDE ── */
+#s8 { background: var(--dark); align-items: center; text-align: center; }
+.cta-glow {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%,-50%);
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(201,168,76,.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+.cta-line {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 36px auto;
+  max-width: 500px;
+}
+.cta-line-divider { flex: 1; height: 1px; background: var(--border); }
+.cta-contact {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 32px;
+  max-width: 560px;
+}
+.cta-item {
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  text-align: left;
+  background: rgba(201,168,76,.03);
+}
+.cta-item-label { font-size: 10px; letter-spacing: .18em; color: var(--text-dim); text-transform: uppercase; margin-bottom: 6px; }
+.cta-item-val { font-size: 14px; color: var(--text); font-weight: 400; }
+
+/* ── SLIDE BACKGROUNDS ── */
+#s1 { background: var(--dark); }
+#s2 { background: var(--dark2); }
+#s3 { background: var(--dark); }
+#s4 { background: var(--dark2); }
+#s5 { background: var(--dark); }
+#s6 { background: var(--dark2); }
+#s7 { background: var(--dark); }
+#s8 { background: var(--dark2); }
+#s9 { background: var(--dark); }
+
+/* ── OPPORTUNITY SLIDE ── */
+.opp-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  width: 100%;
+  max-width: 1100px;
+  align-items: center;
+}
+.opp-list { display: flex; flex-direction: column; gap: 14px; margin-top: 16px; }
+.opp-item {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 16px 18px;
+  background: var(--dark3);
+  border-left: 2px solid rgba(201,168,76,.3);
+}
+.opp-item:hover { border-left-color: var(--gold); }
+.opp-icon { font-size: 18px; flex-shrink: 0; }
+.opp-text { font-size: 13px; color: var(--text-muted); line-height: 1.55; font-weight: 300; }
+.opp-text strong { color: var(--text); font-weight: 500; }
+.big-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(22px, 3vw, 36px);
+  font-weight: 300;
+  line-height: 1.35;
+  color: var(--text);
+  font-style: italic;
+  position: relative;
+  padding-left: 24px;
+}
+.big-quote::before {
+  content: '"';
+  position: absolute;
+  left: 0; top: -8px;
+  font-size: 64px;
+  color: var(--gold);
+  opacity: .4;
+  line-height: 1;
+  font-style: normal;
+}
+
+/* slide content z-index */
+.slide > * { position: relative; z-index: 2; }
+
+/* ── ANIM ── */
+@keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+.slide.active .anim-1 { animation: fadeUp .6s .1s both; }
+.slide.active .anim-2 { animation: fadeUp .6s .25s both; }
+.slide.active .anim-3 { animation: fadeUp .6s .4s both; }
+.slide.active .anim-4 { animation: fadeUp .6s .55s both; }
+.slide.active .anim-5 { animation: fadeUp .6s .7s both; }
+
+/* ── RESPONSIVE SAFETY ── */
+@media (max-width: 900px) {
+  .slide { padding: 40px 32px; }
+  .cards-3 { grid-template-columns: 1fr; }
+  .cards-2 { grid-template-columns: 1fr; }
+  .phase-wrap { grid-template-columns: 1fr; }
+  .budget-layout { grid-template-columns: 1fr; }
+  .opp-layout { grid-template-columns: 1fr; }
+  .tl-phases { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- LOGO -->
+<div class="logo-bar">
+  <div class="logo-mark">P</div>
+  <span class="logo-text">Penetron Slovakia</span>
+</div>
+
+<!-- NAV DOTS -->
+<div id="nav"><div class="dot on"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+
+<!-- ARROWS -->
+<div id="arrows">
+  <button class="arr-btn" onclick="go(-1)">←</button>
+  <span id="slide-counter">1 / 9</span>
+  <button class="arr-btn" onclick="go(1)">→</button>
+</div>
+
+<!-- ══════════════════ SLIDES ══════════════════ -->
+<div class="deck">
+
+<!-- SLIDE 1: COVER -->
+<section class="slide active" id="s1">
+  <div class="cover-grid"></div>
+  <div class="cover-glow"></div>
+  <div class="cover-content">
+    <div class="cover-year anim-1">Коммерческое предложение · 2026</div>
+    <div class="cover-tag anim-1">Маркетинговая стратегия</div>
+    <h1 class="anim-2">Маркетинговая<br><em>Roadmap</em><br>2026–2028</h1>
+    <div class="gold-line anim-3"></div>
+    <div class="cover-sub anim-3">Стратегия роста и цифрового присутствия<br>для Penetron Slovakia s.r.o.</div>
+  </div>
+  <div class="cover-right anim-4">
+    <div class="cover-stat">
+      <div class="cover-stat-num">36</div>
+      <div class="cover-stat-label">месяцев реализации</div>
+    </div>
+    <div class="cover-stat">
+      <div class="cover-stat-num">3</div>
+      <div class="cover-stat-label">ключевых направления</div>
+    </div>
+    <div class="cover-stat">
+      <div class="cover-stat-num">2 750€</div>
+      <div class="cover-stat-label">стартовые инвестиции</div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 2: СИТУАЦИЯ -->
+<section class="slide" id="s2">
+  <div class="opp-layout">
+    <div>
+      <div class="label anim-1">Текущая ситуация</div>
+      <h2 class="anim-2">Сильный<br>продукт —<br><em>незаметный рынку</em></h2>
+      <div class="gold-line anim-3"></div>
+      <p class="anim-3" style="max-width:440px;">Penetron Slovakia обладает эксклюзивным представительством мировой сертифицированной марки и успешными реализованными проектами. Однако потенциальные клиенты пока не могут легко найти компанию и выйти на контакт.</p>
+    </div>
+    <div class="anim-4">
+      <div class="opp-list">
+        <div class="opp-item">
+          <div class="opp-icon">✦</div>
+          <div class="opp-text"><strong>Продукт с NSF-61</strong> — сертификация для питьевой воды открывает государственные тендеры, которые большинство конкурентов не могут получить.</div>
+        </div>
+        <div class="opp-item">
+          <div class="opp-icon">✦</div>
+          <div class="opp-text"><strong>Успешный референс</strong> — проект в Новых Замках (2025) опубликован международной группой Penetron, но слабо представлен на местном рынке.</div>
+        </div>
+        <div class="opp-item">
+          <div class="opp-icon">✦</div>
+          <div class="opp-text"><strong>Завод в Меджилаборце</strong> — открытие производства в 2026 году создаёт уникальный PR-повод и укрепляет позиции на рынке Восточной Европы.</div>
+        </div>
+        <div class="opp-item">
+          <div class="opp-icon">✦</div>
+          <div class="opp-text"><strong>Незанятая ниша</strong> — систематического маркетинга в сегменте кристаллических гидроизоляций на словацком рынке практически нет.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 3: ТРИ НАПРАВЛЕНИЯ -->
+<section class="slide" id="s3">
+  <div style="width:100%;max-width:1100px;">
+    <div class="label anim-1">Стратегия</div>
+    <h2 class="anim-2">Три направления<br><em>роста</em></h2>
+    <div class="gold-line anim-2"></div>
+    <div class="cards cards-3 anim-3" style="margin-top:32px;">
+      <div class="card">
+        <div class="card-icon">⬡</div>
+        <div class="card-title">Цифровое присутствие</div>
+        <div class="card-body">Новый сайт с современным дизайном, чёткой навигацией по продуктам и портфолио реализованных объектов.</div>
+        <div class="card-num">01</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">⬡</div>
+        <div class="card-title">Партнёрская сеть</div>
+        <div class="card-body">B2B-форма для новых аппликаторов и партнёров, расширение сети сертифицированных специалистов по всей Словакии.</div>
+        <div class="card-num">02</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">⬡</div>
+        <div class="card-title">Отраслевая экспертиза</div>
+        <div class="card-body">Участие в профессиональных выставках и проведение собственных технических семинаров для проектировщиков и застройщиков.</div>
+        <div class="card-num">03</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 4: ФАЗА 1 -->
+<section class="slide" id="s4">
+  <div class="phase-wrap">
+    <div class="phase-left">
+      <div class="phase-num anim-1">01</div>
+      <div class="phase-sub anim-2">Месяцы 1–12</div>
+      <div class="phase-title anim-2">Цифровая основа</div>
+      <div class="gold-line anim-3"></div>
+      <p class="anim-3" style="font-size:13px; max-width:200px;">Первый год — фундамент. Без сильного цифрового присутствия все остальные активности работают вполсилы.</p>
+    </div>
+    <div class="phase-items anim-3">
+      <div class="phase-item">
+        <div class="phase-item-icon">⬡</div>
+        <div>
+          <div class="phase-item-title">Редизайн сайта penetron-sk.sk</div>
+          <div class="phase-item-body">Современный адаптивный сайт с продуктовым портфолио, разделом референсных проектов (в т.ч. Новые Замки) и техническими сертификатами. Работа передаётся внешнему агентству или веб-специалисту.</div>
+          <div class="phase-milestone">Срок: 9-й месяц</div>
+        </div>
+      </div>
+      <div class="phase-item">
+        <div class="phase-item-icon">⬡</div>
+        <div>
+          <div class="phase-item-title">Активация LinkedIn</div>
+          <div class="phase-item-body">Регулярные публикации о проектах, кейсах и технологии Penetron. LinkedIn — ключевая платформа для B2B-контактов в строительном секторе.</div>
+          <div class="phase-milestone">Срок: 12-й месяц · Цель: 50+ подписчиков</div>
+        </div>
+      </div>
+      <div class="phase-item">
+        <div class="phase-item-icon">⬡</div>
+        <div>
+          <div class="phase-item-title">Фотоматериалы с объектов</div>
+          <div class="phase-item-body">Профессиональная съёмка реализованных проектов для использования на сайте, в LinkedIn и в печатных материалах.</div>
+          <div class="phase-milestone">Бюджет: ~400 EUR</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 5: ФАЗА 2 -->
+<section class="slide" id="s5">
+  <div class="phase-wrap">
+    <div class="phase-left">
+      <div class="phase-num anim-1">02</div>
+      <div class="phase-sub anim-2">Месяцы 13–24</div>
+      <div class="phase-title anim-2">Партнёры и выставки</div>
+      <div class="gold-line anim-3"></div>
+      <p class="anim-3" style="font-size:13px; max-width:200px;">Когда цифровая база готова — время выходить к аудитории напрямую: через форму на сайте и через личный контакт на отраслевых мероприятиях.</p>
+    </div>
+    <div class="phase-items anim-3">
+      <div class="phase-item">
+        <div class="phase-item-icon">⬡</div>
+        <div>
+          <div class="phase-item-title">B2B-форма для партнёров</div>
+          <div class="phase-item-body">Простая форма на сайте для потенциальных аппликаторов и дистрибьюторов. Собирает базовую информацию: регион, тип компании, направление интереса — и автоматически направляет запросы в обработку.</div>
+          <div class="phase-milestone">Срок: 18-й месяц</div>
+        </div>
+      </div>
+      <div class="phase-item">
+        <div class="phase-item-icon">⬡</div>
+        <div>
+          <div class="phase-item-title">Участие в Coneco Bratislava</div>
+          <div class="phase-item-body">Международная строительная выставка — целевая аудитория: проектировщики, застройщики, представители муниципалитетов. Стенд с продуктовой экспозицией и кейсом Новых Замков.</div>
+          <div class="phase-milestone">Срок: 24-й месяц · Цель: 20+ контактов</div>
+        </div>
+      </div>
+      <div class="phase-item">
+        <div class="phase-item-icon">⬡</div>
+        <div>
+          <div class="phase-item-title">Печатные материалы</div>
+          <div class="phase-item-body">Брошюры с продуктовым портфолио, сертификатами и референсами для распространения на выставке и при встречах с клиентами.</div>
+          <div class="phase-milestone">Бюджет: ~350 EUR</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 6: ФАЗА 3 -->
+<section class="slide" id="s6">
+  <div class="phase-wrap">
+    <div class="phase-left">
+      <div class="phase-num anim-1">03</div>
+      <div class="phase-sub anim-2">Месяцы 25–36</div>
+      <div class="phase-title anim-2">Экспертная позиция</div>
+      <div class="gold-line anim-3"></div>
+      <p class="anim-3" style="font-size:13px; max-width:200px;">Финальная фаза превращает компанию в признанного эксперта рынка — через собственные образовательные мероприятия и стабильную контент-стратегию.</p>
+    </div>
+    <div class="phase-items anim-3">
+      <div class="phase-item">
+        <div class="phase-item-icon">⬡</div>
+        <div>
+          <div class="phase-item-title">Собственный технический семинар</div>
+          <div class="phase-item-body">Двух-трёхчасовое мероприятие для проектировщиков и строительных компаний в Кошице или Братиславе. Технология Penetron, обзор сертификатов, разбор реальных кейсов, Q&amp;A.</div>
+          <div class="phase-milestone">Цель: 15+ участников · 2+ новых запроса</div>
+        </div>
+      </div>
+      <div class="phase-item">
+        <div class="phase-item-icon">⬡</div>
+        <div>
+          <div class="phase-item-title">2-я выставка и расширение сети</div>
+          <div class="phase-item-body">Участие во второй отраслевой конференции (водоснабжение, муниципальная инфраструктура) с обновлённым портфолио и новыми референсами.</div>
+          <div class="phase-milestone">Цель: 2–3 новых аппликатора в сети</div>
+        </div>
+      </div>
+      <div class="phase-item">
+        <div class="phase-item-icon">⬡</div>
+        <div>
+          <div class="phase-item-title">Годовой маркетинговый план</div>
+          <div class="phase-item-body">По итогам 36 месяцев — анализ ключевых показателей и формирование системного плана на следующий год. Маркетинг становится регулярной частью работы компании.</div>
+          <div class="phase-milestone">Срок: 36-й месяц</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 7: БЮДЖЕТ -->
+<section class="slide" id="s7">
+  <div style="width:100%;max-width:1100px;">
+    <div class="label anim-1">Финансы</div>
+    <h2 class="anim-2">Бюджет и<br><em>возврат инвестиций</em></h2>
+    <div class="gold-line anim-2"></div>
+    <div class="budget-layout anim-3" style="margin-top:28px;">
+      <div>
+        <h3 style="margin-bottom:16px;">Инвестиционные затраты (разово)</h3>
+        <div class="budget-table">
+          <div class="budget-row">
+            <span class="budget-name">Редизайн сайта</span>
+            <span class="budget-val">1 500 EUR</span>
+          </div>
+          <div class="budget-row">
+            <span class="budget-name">Фото и контент</span>
+            <span class="budget-val">400 EUR</span>
+          </div>
+          <div class="budget-row">
+            <span class="budget-name">Печатные материалы</span>
+            <span class="budget-val">350 EUR</span>
+          </div>
+          <div class="budget-row">
+            <span class="budget-name">Выставочный стенд</span>
+            <span class="budget-val">500 EUR</span>
+          </div>
+        </div>
+        <div class="budget-total">
+          <span class="budget-total-label">CAPEX итого</span>
+          <span class="budget-total-val">2 750 EUR</span>
+        </div>
+        <div style="margin-top:20px;">
+          <h3 style="margin-bottom:12px;">Ежегодные затраты (OPEX)</h3>
+          <div class="budget-row">
+            <span class="budget-name">Сопровождение сайта</span>
+            <span class="budget-val">300 EUR/год</span>
+          </div>
+          <div class="budget-row">
+            <span class="budget-name">Участие в выставках</span>
+            <span class="budget-val">800 EUR/год</span>
+          </div>
+          <div class="budget-row">
+            <span class="budget-name">Семинар</span>
+            <span class="budget-val">300 EUR/год</span>
+          </div>
+          <div class="budget-total">
+            <span class="budget-total-label">OPEX итого</span>
+            <span class="budget-total-val">1 400 EUR/год</span>
+          </div>
+        </div>
+      </div>
+      <div class="roi-cards">
+        <div class="roi-card">
+          <div class="roi-card-label">Средняя стоимость одного проекта</div>
+          <div class="roi-card-val">5 000–30 000€</div>
+          <div class="roi-card-sub">1 новый проект полностью покрывает все инвестиции</div>
+        </div>
+        <div class="roi-card">
+          <div class="roi-card-label">Ожидаемый срок окупаемости</div>
+          <div class="roi-card-val">1–2 года</div>
+          <div class="roi-card-sub">При привлечении одного среднего заказа в год</div>
+        </div>
+        <div class="roi-card">
+          <div class="roi-card-label">Возможное со-финансирование</div>
+          <div class="roi-card-val">до 50%</div>
+          <div class="roi-card-sub">Программы SIEA и Enterprise Europe Network Slovakia для МСП</div>
+        </div>
+        <div class="roi-card" style="border-color: var(--border); background: var(--gold-dim);">
+          <div class="roi-card-label" style="color:var(--gold-light);">Дополнительный эффект</div>
+          <div class="roi-card-val" style="color:var(--gold-light);">×∞</div>
+          <div class="roi-card-sub">Каждый новый сертифицированный аппликатор генерирует повторяющиеся заказы на продукцию</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 8: ВРЕМЕННАЯ ШКАЛА -->
+<section class="slide" id="s8">
+  <div style="width:100%;max-width:1100px;">
+    <div class="label anim-1">Хронология</div>
+    <h2 class="anim-2">36 месяцев до<br><em>лидерства на рынке</em></h2>
+    <div class="gold-line anim-2"></div>
+    <div class="timeline anim-3" style="margin-top:36px;">
+      <div class="tl-track"></div>
+      <div class="tl-phases">
+        <div class="tl-phase">
+          <div class="tl-dot filled"></div>
+          <div class="tl-period">Месяцы 1–12</div>
+          <div class="tl-phase-title">Фаза 1<br>Цифровая основа</div>
+          <div class="tl-items">
+            <div class="tl-item">Редизайн сайта (агентство)</div>
+            <div class="tl-item">Запуск LinkedIn-страницы</div>
+            <div class="tl-item">Профессиональное фото объектов</div>
+            <div class="tl-item">Первые публикации о кейсах</div>
+          </div>
+          <div class="tl-milestone-bar">✦ Новый сайт запущен · 9-й месяц</div>
+        </div>
+        <div class="tl-phase">
+          <div class="tl-dot"></div>
+          <div class="tl-period">Месяцы 13–24</div>
+          <div class="tl-phase-title">Фаза 2<br>Партнёры и выставки</div>
+          <div class="tl-items">
+            <div class="tl-item">B2B-форма для партнёров на сайте</div>
+            <div class="tl-item">Участие в Coneco Bratislava</div>
+            <div class="tl-item">Тираж печатных материалов</div>
+            <div class="tl-item">Открытие завода Меджилаборце — PR</div>
+          </div>
+          <div class="tl-milestone-bar">✦ 1-я выставка · 20+ контактов</div>
+        </div>
+        <div class="tl-phase">
+          <div class="tl-dot"></div>
+          <div class="tl-period">Месяцы 25–36</div>
+          <div class="tl-phase-title">Фаза 3<br>Экспертная позиция</div>
+          <div class="tl-items">
+            <div class="tl-item">Собственный технический семинар</div>
+            <div class="tl-item">2-я отраслевая конференция</div>
+            <div class="tl-item">Расширение сети аппликаторов</div>
+            <div class="tl-item">Годовой маркетинговый план</div>
+          </div>
+          <div class="tl-milestone-bar">✦ 2–3 новых аппликатора в сети</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 9: CTA -->
+<section class="slide" id="s9">
+  <div class="cta-glow"></div>
+  <div style="text-align:center;position:relative;z-index:2;">
+    <div class="label anim-1">Следующий шаг</div>
+    <h1 class="anim-2" style="font-size:clamp(40px,6vw,76px);">Готовы начать<br><em>двигаться вперёд?</em></h1>
+    <div class="cta-line anim-3">
+      <div class="cta-line-divider"></div>
+      <span style="font-size:12px;color:var(--text-dim);letter-spacing:.15em;text-transform:uppercase;">Penetron Slovakia · 2026</span>
+      <div class="cta-line-divider"></div>
+    </div>
+    <p class="anim-3" style="margin:0 auto 32px;text-align:center;">Первый шаг — выбор агентства для редизайна сайта.<br>Это единственный элемент, требующий внешних ресурсов на старте.</p>
+    <div class="cta-contact anim-4" style="margin:0 auto;">
+      <div class="cta-item">
+        <div class="cta-item-label">Компания</div>
+        <div class="cta-item-val">PENETRON SLOVAKIA s.r.o.</div>
+      </div>
+      <div class="cta-item">
+        <div class="cta-item-label">Директор</div>
+        <div class="cta-item-val">Evgeniy Artukh</div>
+      </div>
+      <div class="cta-item">
+        <div class="cta-item-label">Город</div>
+        <div class="cta-item-val">Košice, Словакия</div>
+      </div>
+      <div class="cta-item" style="background:var(--gold-dim);border-color:var(--border);">
+        <div class="cta-item-label" style="color:var(--gold);">Старт реализации</div>
+        <div class="cta-item-val" style="color:var(--gold-light);">2026 — Фаза 1</div>
+      </div>
+    </div>
+    <div class="anim-5" style="margin-top:28px;font-size:11px;color:var(--text-dim);letter-spacing:.12em;">
+      penetron-sk.sk · penetron.com
+    </div>
+  </div>
+</section>
+
+</div><!-- /deck -->
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const nav = document.getElementById('nav');
+const counter = document.getElementById('slide-counter');
+let cur = 0;
+const N = slides.length;
+
+// build dots
+slides.forEach((_,i) => {
+  const d = document.createElement('div');
+  d.className = 'dot' + (i===0?' on':'');
+  d.onclick = () => go(i - cur);
+  nav.appendChild(d);
+});
+
+function show(n) {
+  slides[cur].classList.remove('active');
+  slides[cur].classList.add('prev');
+  setTimeout(() => slides[cur>-1?cur:0].classList.remove('prev'), 600);
+
+  cur = (n + N) % N;
+  slides[cur].classList.add('active');
+
+  document.querySelectorAll('.dot').forEach((d,i) => {
+    d.classList.toggle('on', i === cur);
+  });
+  counter.textContent = `${cur+1} / ${N}`;
+
+  // scroll-lock direction hint
+  lastDir = null;
+}
+
+function go(delta) {
+  show(cur + delta);
+}
+
+// init
+slides[0].classList.add('active');
+
+// keyboard
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); go(1); }
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp') { e.preventDefault(); go(-1); }
+});
+
+// wheel
+let wLock = false;
+document.addEventListener('wheel', e => {
+  if (wLock) return;
+  wLock = true;
+  go(e.deltaY > 0 ? 1 : -1);
+  setTimeout(() => wLock = false, 900);
+}, { passive: true });
+
+// touch
+let tStart = null;
+document.addEventListener('touchstart', e => { tStart = e.touches[0].clientY; }, { passive: true });
+document.addEventListener('touchend', e => {
+  if (tStart === null) return;
+  const dy = tStart - e.changedTouches[0].clientY;
+  if (Math.abs(dy) > 40) go(dy > 0 ? 1 : -1);
+  tStart = null;
+}, { passive: true });
+</script>
+
+
+</body></html>
